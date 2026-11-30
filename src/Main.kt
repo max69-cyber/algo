@@ -1,3 +1,5 @@
+import leetcode.Cashier
+
 fun main() {
     val exampleArray = IntArray(5) { it + 1 }
 
@@ -33,6 +35,22 @@ fun main() {
     println()
     BigOExamples.mergeSort(intArrayOf(3, 4, 7, 14, 3, 2, 19, 8, 34)).forEach { print("$it ") }
     println()
+
+    val cashier = Cashier(
+        n = 3,
+        discount = 50,
+        products = intArrayOf(1, 2, 3, 4, 5, 6, 7),
+        prices = intArrayOf(100, 200, 300, 400, 300, 200, 100),
+    )
+
+    println(cashier.getBill(intArrayOf(1, 2), intArrayOf(1, 2))) // 500.0
+    println(cashier.getBill(intArrayOf(3, 7), intArrayOf(10, 10))) // 4000.0
+    println(cashier.getBill(intArrayOf(1, 2, 3, 4, 5, 6, 7), intArrayOf(1, 1, 1, 1, 1, 1, 1))) // 800.0
+    println(cashier.getBill(intArrayOf(4), intArrayOf(10))) // 4000.0
+    println(cashier.getBill(intArrayOf(7, 3), intArrayOf(10, 10))) // 4000.0
+    println(cashier.getBill(intArrayOf(7, 5, 3, 1, 6, 4, 2), intArrayOf(10, 10, 10, 9, 9, 9, 7))) // 7350.0
+    println(cashier.getBill(intArrayOf(2, 3, 5), intArrayOf(5, 3, 2))) // 2500.0
+
 }
 
 // вернуть новый перевернутый массив (O(n) где n - кол-во элементов и по памяти и по времени)
